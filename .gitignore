@@ -1,0 +1,26 @@
+# Proprietary game files & installer archives
+/game_files/
+/GTA Vice City User Files/
+/data1.cab
+/data1.hdr
+/data2.cab
+/engine32.cab
+/gta-vc.exe
+/layout.bin
+/setup.bmp
+/setup.boot
+/setup.exe
+/setup.ini
+/Autorun.inf
+/ReadMe/
+
+# Local WASM build tree & nested git repos (wasm-revc, emsdk)
+/build_wasm/
+
+# Editor / tooling / OS files
+/.opencode/
+/.vscode/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

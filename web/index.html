@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GTA: Vice City — WebAssembly (reVC)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="launcher" class="launcher">
+      <!-- Pure CSS + inline SVG synthwave backdrop (COEP-safe, zero external requests) -->
+      <div class="scene" aria-hidden="true">
+        <div class="sky-glow"></div>
+        <div class="stars"></div>
+
+        <svg class="horizon-art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="vc-sun-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff07a" />
+              <stop offset="32%" stop-color="#ff9b42" />
+              <stop offset="68%" stop-color="#ff3d9a" />
+              <stop offset="100%" stop-color="#9e1978" />
+            </linearGradient>
+            <radialGradient id="vc-sun-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff4fa3" stop-opacity="0.55" />
+              <stop offset="52%" stop-color="#ff4fa3" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#ff4fa3" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="vc-city-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1d0d33" />
+              <stop offset="100%" stop-color="#090512" />
+            </linearGradient>
+            <mask id="vc-sun-mask">
+              <rect x="0" y="0" width="1440" height="520" fill="#fff" />
+              <rect x="440" y="294" width="560" height="7" fill="#000" />
+              <rect x="440" y="324" width="560" height="10" fill="#000" />
+              <rect x="440" y="357" width="560" height="14" fill="#000" />
+              <rect x="440" y="394" width="560" height="18" fill="#000" />
+              <rect x="440" y="434" width="560" height="22" fill="#000" />
+              <rect x="440" y="474" width="560" height="30" fill="#000" />
+            </mask>
+          </defs>
+
+          <!-- Sun halo + banded synthwave disc -->
+          <circle cx="720" cy="316" r="290" fill="url(#vc-sun-halo)" />
+          <circle cx="720" cy="316" r="186" fill="url(#vc-sun-grad)" mask="url(#vc-sun-mask)" />
+
+          <!-- Distant skyline layer -->
+          <path
+            d="M0 520 L0 462 L36 462 L36 430 L74 430 L74 446 L112 446 L112 406 L132 406 L132 390 L146 390 L146 406 L168 406 L168 450 L214 450 L214 418 L244 418 L244 378 L254 378 L254 358 L266 358 L266 378 L280 378 L280 412 L316 412 L316 456 L360 456 L360 434 L392 434 L392 466 L448 466 L448 440 L488 440 L488 470 L542 470 L542 454 L574 454 L574 480 L870 480 L870 452 L904 452 L904 468 L958 468 L958 432 L994 432 L994 460 L1042 460 L1042 424 L1068 424 L1068 386 L1088 386 L1088 370 L1098 370 L1098 386 L1116 386 L1116 436 L1158 436 L1158 410 L1194 410 L1194 444 L1236 444 L1236 392 L1256 392 L1256 372 L1272 372 L1272 392 L1292 392 L1292 438 L1342 438 L1342 458 L1388 458 L1388 428 L1440 428 L1440 520 Z"
+            fill="#140926"
+            opacity="0.72"
+          />
+
+          <!-- Foreground Art Deco silhouette -->
+          <path
+            d="M0 520 L0 476 L44 476 L44 454 L88 454 L88 482 L134 482 L134 434 L152 434 L152 422 L162 422 L162 434 L182 434 L182 472 L226 472 L226 448 L272 448 L272 486 L342 486 L342 462 L374 462 L374 494 L1072 494 L1072 468 L1110 468 L1110 490 L1164 490 L1164 452 L1198 452 L1198 436 L1212 436 L1212 452 L1242 452 L1242 484 L1296 484 L1296 456 L1344 456 L1344 474 L1396 474 L1396 448 L1440 448 L1440 520 Z"
+            fill="url(#vc-city-grad)"
+          />
+
+          <!-- Left palm tree -->
+          <g fill="#08040f" stroke="#2c1147" stroke-width="0.6">
+            <path d="M128 520 Q138 418 168 318 Q182 320 184 324 Q152 424 148 520 Z" />
+            <path d="M174 320 Q118 282 54 316 Q104 268 176 308 Z" />
+            <path d="M176 314 Q142 246 84 236 Q142 228 182 308 Z" />
+            <path d="M178 312 Q188 232 146 196 Q204 218 186 310 Z" />
+            <path d="M180 314 Q238 256 296 274 Q246 286 184 320 Z" />
+            <path d="M178 318 Q242 308 278 354 Q226 326 178 324 Z" />
+            <path d="M174 322 Q122 332 82 378 Q128 344 176 326 Z" />
+          </g>
+
+          <!-- Right palm tree -->
+          <g fill="#08040f" stroke="#2c1147" stroke-width="0.6">
+            <path d="M1318 520 Q1306 428 1272 328 Q1258 330 1256 334 Q1290 434 1296 520 Z" />
+            <path d="M1264 330 Q1322 292 1384 324 Q1336 276 1262 318 Z" />
+            <path d="M1262 324 Q1296 256 1352 246 Q1296 238 1258 318 Z" />
+            <path d="M1260 322 Q1250 242 1294 206 Q1234 228 1252 320 Z" />
+            <path d="M1258 324 Q1200 266 1142 284 Q1194 296 1254 330 Z" />
+            <path d="M1260 328 Q1198 318 1164 364 Q1212 336 1260 334 Z" />
+            <path d="M1264 332 Q1318 342 1356 388 Q1310 354 1262 336 Z" />
+          </g>
+
+          <!-- Horizon neon beam -->
+          <line x1="0" y1="518" x2="1440" y2="518" stroke="#00f0ff" stroke-width="2" opacity="0.7" />
+        </svg>
+
+        <div class="grid-floor">
+          <div class="grid-plane"></div>
+        </div>
+        <div class="scanlines"></div>
+        <div class="vignette"></div>
+      </div>
+
+      <!-- Main Art Deco glass launcher card -->
+      <main id="launcher-card" class="card">
+        <span class="deco-corner tl" aria-hidden="true"></span>
+        <span class="deco-corner tr" aria-hidden="true"></span>
+        <span class="deco-corner bl" aria-hidden="true"></span>
+        <span class="deco-corner br" aria-hidden="true"></span>
+
+        <header class="header">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>WebAssembly &bull; WebGL 2 &bull; reVC Engine</span>
+          </div>
+
+          <div class="title-lockup">
+            <div class="deco-rule" aria-hidden="true">
+              <span></span>
+              <em>Grand Theft Auto</em>
+              <span></span>
+            </div>
+            <h1>Vice City</h1>
+          </div>
+
+          <p class="subtitle">
+            Browser launcher with IndexedDB asset caching and Emscripten virtual filesystem mounting.
+          </p>
+        </header>
+
+        <!-- System readiness checks -->
+        <section class="panel-section" aria-label="System readiness checks">
+          <div class="section-head">
+            <h2>System Readiness</h2>
+            <span id="readiness-summary" class="section-pill">Checking…</span>
+          </div>
+
+          <div class="status-grid">
+            <div class="status-item" id="tile-engine">
+              <div class="status-top">
+                <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 7h10v10H7z" />
+                </svg>
+                <span class="label">WASM Engine</span>
+              </div>
+              <span id="engine-status" class="value checking">Checking…</span>
+            </div>
+
+            <div class="status-item" id="tile-manifest">
+              <div class="status-top">
+                <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7l8-4 8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4" />
+                </svg>
+                <span class="label">Asset Manifest</span>
+              </div>
+              <span id="manifest-status" class="value checking">Checking…</span>
+            </div>
+
+            <div class="status-item" id="tile-sab">
+              <div class="status-top">
+                <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4zM9 12l2 2 4-4" />
+                </svg>
+                <span class="label">SharedArrayBuffer</span>
+              </div>
+              <span id="sab-status" class="value checking">Checking…</span>
+            </div>
+
+            <div class="status-item" id="tile-webgl">
+              <div class="status-top">
+                <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 7l9-4 9 4v10l-9 4-9-4V7zM3 7l9 4 9-4M12 11v10" />
+                </svg>
+                <span class="label">WebGL 2</span>
+              </div>
+              <span id="webgl-status" class="value checking">Checking…</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Launch options + asset size breakdown -->
+        <section class="config-grid" aria-label="Asset options and package breakdown">
+          <div class="sub-panel">
+            <div class="section-head">
+              <h2>Load Options</h2>
+              <span id="selected-summary" class="section-pill accent-cyan">—</span>
+            </div>
+
+            <div class="options">
+              <label class="toggle-row" for="include-audio">
+                <input type="checkbox" id="include-audio" checked />
+                <span class="toggle-text">
+                  <span class="toggle-title">Audio &amp; Radio</span>
+                  <span id="audio-meta" class="toggle-meta">SFX, dialogue &amp; radio stations</span>
+                </span>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+
+              <label class="toggle-row" for="include-userfiles">
+                <input type="checkbox" id="include-userfiles" checked />
+                <span class="toggle-text">
+                  <span class="toggle-title">Savegames &amp; Config</span>
+                  <span id="userfiles-meta" class="toggle-meta">Preload user files into /vc/userfiles</span>
+                </span>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sub-panel">
+            <div class="section-head">
+              <h2>Asset Breakdown</h2>
+              <span id="manifest-total-pill" class="section-pill">Manifest pending</span>
+            </div>
+
+            <div class="breakdown-bar" role="img" aria-label="Asset size distribution by category">
+              <div id="breakdown-bar-core" class="bar-seg seg-core"></div>
+              <div id="breakdown-bar-audio" class="bar-seg seg-audio"></div>
+              <div id="breakdown-bar-movie" class="bar-seg seg-movie"></div>
+              <div id="breakdown-bar-userfiles" class="bar-seg seg-userfiles"></div>
+            </div>
+
+            <div class="breakdown-list">
+              <div class="breakdown-row" id="breakdown-row-core">
+                <span class="dot-label"><i class="swatch seg-core"></i>Core World &amp; Models</span>
+                <span id="breakdown-core-val" class="breakdown-val">—</span>
+              </div>
+              <div class="breakdown-row" id="breakdown-row-audio">
+                <span class="dot-label"><i class="swatch seg-audio"></i>Audio &amp; Radio</span>
+                <span id="breakdown-audio-val" class="breakdown-val">—</span>
+              </div>
+              <div class="breakdown-row" id="breakdown-row-movie">
+                <span class="dot-label"><i class="swatch seg-movie"></i>Cutscene Movies</span>
+                <span id="breakdown-movie-val" class="breakdown-val">—</span>
+              </div>
+              <div class="breakdown-row" id="breakdown-row-userfiles">
+                <span class="dot-label"><i class="swatch seg-userfiles"></i>User Files</span>
+                <span id="breakdown-userfiles-val" class="breakdown-val">—</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button id="launch-btn" class="btn primary" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 5l12 7-12 7V5z" fill="currentColor" stroke="none" />
+            </svg>
+            <span id="launch-btn-label">Launch Game</span>
+            <span id="launch-btn-size" class="btn-size" hidden></span>
+          </button>
+
+          <button id="clear-cache-btn" class="btn secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12" />
+            </svg>
+            <span>Clear Cache</span>
+          </button>
+        </div>
+
+        <!-- Activity Log -->
+        <section class="log-panel" aria-label="Launcher activity log">
+          <div class="log-head">
+            <span class="log-title">Console Output</span>
+            <span class="log-hint">IndexedDB Cache: gta-vc-assets</span>
+          </div>
+          <pre id="log" class="log"></pre>
+        </section>
+      </main>
+
+      <!-- Animated loading screen shown during launch -->
+      <section id="loading-overlay" class="loading-overlay" hidden aria-live="polite">
+        <div class="loading-card">
+          <span class="deco-corner tl" aria-hidden="true"></span>
+          <span class="deco-corner tr" aria-hidden="true"></span>
+          <span class="deco-corner bl" aria-hidden="true"></span>
+          <span class="deco-corner br" aria-hidden="true"></span>
+
+          <div class="loader-emblem" aria-hidden="true">
+            <div class="orbit-ring"></div>
+            <div class="orbit-ring inner"></div>
+            <div class="emblem-sun"></div>
+          </div>
+
+          <p id="loading-stage" class="loading-stage">Stage 1 of 3 &bull; Loading Assets</p>
+          <h2 class="loading-title">Welcome to Vice City</h2>
+
+          <section class="progress-wrap" id="progress-wrap" hidden>
+            <div class="progress-header">
+              <span id="progress-label">Preparing…</span>
+              <span id="progress-pct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-meta">
+              <span id="loading-count">0 files</span>
+              <span id="loading-bytes">0 B / 0 B</span>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div id="game-container" class="game-container" hidden>
+      <canvas id="canvas" width="1280" height="720" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+      <div id="error-banner" class="error-banner" hidden></div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
